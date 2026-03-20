@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Bootcamp: Mock Training Assessment Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sq-black: #1a1a2e;
+    --sq-navy: #16213e;
+    --sq-blue: #0070f3;
+    --sq-blue-light: #e8f4fd;
+    --sq-blue-hover: #0060d0;
+    --sq-white: #ffffff;
+    --sq-gray-50: #f8f9fa;
+    --sq-gray-100: #f0f2f5;
+    --sq-gray-200: #e4e7eb;
+    --sq-gray-300: #d1d5db;
+    --sq-gray-500: #6b7280;
+    --sq-gray-700: #374151;
+    --sq-green: #00c853;
+    --sq-green-bg: #e8f8ef;
+    --sq-red: #e53935;
+    --sq-red-bg: #fdecea;
+    --sq-purple: #7c3aed;
+    --sq-purple-bg: #f3eeff;
+    --sq-retail-green: #0d9488;
+    --sq-retail-bg: #e6f7f5;
+    --sq-orange: #f59e0b;
+    --sq-orange-bg: #fef3c7;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--sq-gray-50);
+    color: var(--sq-gray-700);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--sq-black) 0%, var(--sq-navy) 50%, #1a365d 100%);
+    color: white;
+    padding: 32px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(0,112,243,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .sq-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--sq-white);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .sq-logo::after {
+    content: '⬜';
+    font-size: 24px;
+    filter: brightness(0);
+  }
+  .sq-logo-inner {
+    width: 28px;
+    height: 28px;
+    background: var(--sq-black);
+    border-radius: 5px;
+    position: absolute;
+  }
+  .header h1 {
+    font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+    font-weight: 800;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .header .subtitle {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    opacity: 0.85;
+    font-weight: 400;
+    position: relative;
+  }
+  .grade-badge {
+    display: inline-block;
+    background: var(--sq-blue);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-left: 4px;
+  }
+
+  /* Progress Bar */
+  .progress-container {
+    background: var(--sq-white);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--sq-gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--sq-gray-700);
+  }
+  .progress-pct {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--sq-blue);
+    transition: color 0.3s;
+  }
+  .progress-pct.complete { color: var(--sq-green); }
+  .progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: var(--sq-gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sq-blue), #38bdf8);
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+  .progress-bar-fill.complete {
+    background: linear-gradient(90deg, var(--sq-green), #6ee7b7);
+  }
+
+  /* Main */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 36px;
+  }
+  .section-header {
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    font-weight: 800;
+    color: var(--sq-black);
+    margin-bottom: 4px;
+  }
+  .section-header .section-sub {
+    font-size: 0.88rem;
+    color: var(--sq-gray-500);
+    font-weight: 500;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--sq-white);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--sq-gray-200);
+    transition: all 0.3s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--sq-blue);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+  .card.checked {
+    background: var(--sq-gray-50);
+    border-color: var(--sq-gray-200);
+  }
+  .card.checked::before {
+    background: var(--sq-green);
+    opacity: 1;
+  }
+  .card.checked .card-title { text-decoration: line-through; opacity: 0.6; }
+  .card.checked .card-points { opacity: 0.5; }
+  .card.checked .card-video { opacity: 0.6; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  /* Custom Checkbox */
+  .checkbox-wrapper {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checkbox-wrapper input[type="checkbox"] {
+    display: none;
+  }
+  .checkmark {
+    width: 24px;
+    height: 24px;
+    border: 2.5px solid var(--sq-gray-300);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--sq-white);
+  }
+  .checkmark:hover {
+    border-color: var(--sq-blue);
+    background: var(--sq-blue-light);
+  }
+  .checkmark svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .checkbox-wrapper input:checked + .checkmark {
+    background: var(--sq-green);
+    border-color: var(--sq-green);
+  }
+  .checkbox-wrapper input:checked + .checkmark svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .card-content { flex: 1; min-width: 0; }
+  .card-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--sq-black);
+    margin-bottom: 6px;
+    transition: all 0.3s;
+  }
+  .card-points {
+    font-size: 0.85rem;
+    color: var(--sq-gray-500);
+    margin-bottom: 10px;
+    line-height: 1.5;
+    transition: opacity 0.3s;
+  }
+  .card-points strong { color: var(--sq-gray-700); font-weight: 600; }
+  .card-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--sq-blue);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 10px;
+    background: var(--sq-blue-light);
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .card-video:hover {
+    background: var(--sq-blue);
+    color: white;
+  }
+
+  /* Mode Badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .badge-all { background: var(--sq-purple-bg); color: var(--sq-purple); }
+  .badge-restaurant { background: var(--sq-red-bg); color: var(--sq-red); }
+  .badge-retail { background: var(--sq-retail-bg); color: var(--sq-retail-green); }
+  .badge-standard { background: var(--sq-blue-light); color: var(--sq-blue); }
+  .badge-std-retail { background: var(--sq-orange-bg); color: #d97706; }
+
+  /* Template Box */
+  .template-box {
+    background: var(--sq-navy);
+    color: #e2e8f0;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin-top: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .template-box::before {
+    content: 'TEMPLATE';
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  .template-box .highlight { color: #38bdf8; font-weight: 700; }
+  .template-box .placeholder { color: #94a3b8; font-style: italic; }
+
+  /* Tips Section */
+  .tip-card {
+    background: var(--sq-white);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--sq-gray-200);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.92rem;
+    transition: transform 0.2s;
+  }
+  .tip-card:hover { transform: translateX(4px); }
+  .tip-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tip-text { color: var(--sq-gray-700); font-weight: 500; }
+
+  /* Evaluation cards */
+  .eval-card .card-title { font-size: 0.95rem; }
+  .eval-card .card-desc {
+    font-size: 0.84rem;
+    color: var(--sq-gray-500);
+    margin-top: 2px;
+    transition: opacity 0.3s;
+  }
+  .eval-card.checked .card-desc { opacity: 0.5; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid var(--sq-gray-200);
+    background: var(--sq-white);
+  }
+  .footer-love {
+    font-size: 0.9rem;
+    color: var(--sq-gray-500);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .footer-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--sq-blue);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--sq-blue-hover); transform: translateY(-1px); }
+  .btn-danger {
+    background: var(--sq-gray-100);
+    color: var(--sq-red);
+    border: 1px solid var(--sq-gray-200);
+  }
+  .btn-danger:hover { background: var(--sq-red-bg); border-color: var(--sq-red); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--sq-black);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--sq-gray-200);
+    margin: 32px 0;
+  }
+
+  /* Simple checklist items */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--sq-white);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 1px solid var(--sq-gray-200);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .checklist-item:hover { background: var(--sq-gray-50); }
+  .checklist-item.checked {
+    background: var(--sq-gray-50);
+    opacity: 0.6;
+  }
+  .checklist-item.checked .checklist-text {
+    text-decoration: line-through;
+  }
+  .checklist-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--sq-gray-700);
+    transition: all 0.3s;
+  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--sq-blue);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    z-index: 50;
+  }
+  .scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .scroll-top:hover { background: var(--sq-blue-hover); transform: translateY(-2px); }
+
+  /* Print Styles */
+  @media print {
+    .progress-container, .footer-buttons, .scroll-top, .card-video { display: none !important; }
+    .header { background: var(--sq-black) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .tip-card, .checklist-item { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    body { background: white; }
+    .main { padding: 12px; }
+    .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 24px 16px 20px; }
+    .main { padding: 16px 12px 40px; }
+    .card { padding: 14px 16px; }
+    .footer-buttons { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 280px; justify-content: center; }
+  }
+
+  /* Animations */
+  @keyframes checkPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .check-pop { animation: checkPop 0.3s ease; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in {
+    animation: fadeInUp 0.4s ease forwards;
+    opacity: 0;
+  }
+</style>
+  
+  
+  <script type="application/ld+json">
+{
+  "@context": "urn:goose.ai:schema",
+  "@type": "GooseApp",
+  "name": "square-bootcamp-study-guide",
+  "description": "Interactive study guide for Square Bootcamp Mock Training Assessment with verified video links",
+  "width": 1000,
+  "height": 900,
+  "resizable": true,
+  "mcpServers": [
+    "apps"
+  ]
+}
+  </script>
+  <script type="application/x-goose-prd">
+## Square Bootcamp: Mock Training Assessment Study Guide
+
+### Overview
+A beautiful, shareable, interactive study guide for the Square Bootcamp Mock Training Assessment (worth 40% of Capstone grade). Features checkbox-based progress tracking with localStorage persistence, verified YouTube video links, and a clean Square-branded design.
+
+### Design
+- Clean, modern design with Square brand colors (dark navy/black, white, blue accents)
+- Square logo reference at top
+- Professional but friendly aesthetic for sharing with friends/coworkers
+- Responsive design (mobile + desktop)
+- Header: "📋 Square Bootcamp: Mock Training Assessment Study Guide"
+- Subtitle with 40% grade badge
+
+### Core Features
+- Interactive checkboxes on every study item with localStorage persistence
+- Sticky progress bar showing overall completion percentage
+- Confetti animation + toast message at 100% completion
+- Smooth animations on check/uncheck
+- Scroll-to-top button
+- Share button (clipboard copy) and Reset Progress button
+- Print-friendly CSS styles
+
+### Content Sections
+
+#### Section 1: Dashboard Training Topics (20 min)
+9 topic cards with checkboxes, key points, and verified YouTube video links:
+1. Account & Settings → youtube.com/watch?v=CiET-_fuTRQ
+2. Items Library + Item Creation → youtube.com/watch?v=rUu7iZJaYh4
+3. Menus → youtube.com/watch?v=zHoIy_4rJLQ
+4. Team → youtube.com/watch?v=Xg-JSptgGjs
+5. Customers → youtube.com/watch?v=mbDggr1tsSo
+6. Loyalty → youtube.com/watch?v=GtTBZFnEXWU
+7. Marketing → youtube.com/watch?v=M8c5OkdSO3c
+8. Reports → youtube.com/watch?v=Zm4BaItAPGM
+9. Inventory → youtube.com/watch?v=bD-6JfihCjQ
+
+#### Section 2: POS Training Topics (20 min)
+6 topic cards with color-coded mode badges and verified YouTube video links:
+1. Checkout Flow (ALL MODES/purple) → youtube.com/watch?v=3st5x0S9HpA
+2. Close of Day Procedures (RESTAURANT/red) → youtube.com/watch?v=fJ9OWcMrsMM
+3. Check Actions (RESTAURANT/red) → youtube.com/watch?v=ryTpsVlVeT0
+4. Refunding (ALL MODES/purple) → youtube.com/watch?v=SD492uia9Zs
+5. Inventory (RETAIL/green) → youtube.com/watch?v=bD-6JfihCjQ
+6. Grid Creation/Adjustment (STANDARD & RETAIL/orange) → youtube.com/watch?v=_ReKais0bM8
+
+#### Section 3: Admin Work / Post-Call Notes
+5 checklist items for post-call follow-up + formatted template box
+
+#### Section 4: Evaluation Criteria
+7 grading criteria cards with checkboxes (Completeness, Accuracy, Flow, Verbal, Problem-Solving, Professionalism, Creativity)
+
+#### Section 5: Pro Tips
+5 tip cards with icons and actionable advice
+
+### Footer
+- "Made with ❤️ for Square Bootcamp friends"
+- Share button + Reset Progress button
+
+### Technical
+- Single-file HTML with embedded CSS and JS
+- No external JS dependencies
+- Google Fonts (Inter) for typography
+- localStorage for progress persistence
+- Canvas-based confetti animation
+- All video links open in new tabs with 🎬 icon
+  </script>
+</head>
+<body>
+
+<header class="header">
+  <div class="sq-logo"><div class="sq-logo-inner"></div></div>
+  <h1>📋 Square Bootcamp: Mock Training Assessment Study Guide</h1>
+  <p class="subtitle">Worth <span class="grade-badge">40%</span> of your Capstone grade — use this guide to prep!</p>
+</header>
+
+<div class="progress-container">
+  <div class="progress-top">
+    <span class="progress-label">📊 Study Progress</span>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<main class="main" id="mainContent"></main>
+
+<footer class="footer">
+  <p class="footer-love">Made with ❤️ for Square Bootcamp friends</p>
+  <div class="footer-buttons">
+    <button class="btn btn-primary" id="shareBtn">📤 Share This Guide</button>
+    <button class="btn btn-danger" id="resetBtn">🔄 Reset Progress</button>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" title="Scroll to top">↑</button>
+<div class="toast" id="toast"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+// ─── DATA ───
+const sections = [
+  {
+    id: 'dashboard',
+    icon: '🖥️',
+    title: 'Dashboard Training Topics — Know these inside and out!',
+    sub: "You'll be randomly assigned topics. Be ready for ALL of them.",
+    timeLabel: '20 min',
+    items: [
+      { id: 'dash-1', title: 'Account & Settings', points: 'Business info, hours, location settings, receipt branding, sales tax setup, service charges', video: 'https://www.youtube.com/watch?v=CiET-_fuTRQ', videoLabel: 'How To Set Up A Square Account' },
+      { id: 'dash-2', title: 'Items Library + Item Creation', points: 'Creating items, categories, modifiers (required/optional/quantity-based/conversational), pricing, item variations', video: 'https://www.youtube.com/watch?v=rUu7iZJaYh4', videoLabel: 'Set Up Item Modifiers with Square' },
+      { id: 'dash-3', title: 'Menus', points: 'Creating menu layouts, assigning items to menus, lunch vs dinner menus, menu customization', video: 'https://www.youtube.com/watch?v=zHoIy_4rJLQ', videoLabel: 'Configure Your Menu for Square Restaurant POS' },
+      { id: 'dash-4', title: 'Team', points: 'Adding team members, assigning permissions, POS passcodes, manager roles, viewing open checks', video: 'https://www.youtube.com/watch?v=Xg-JSptgGjs', videoLabel: 'Set Up Your Team & Permissions on Square' },
+      { id: 'dash-5', title: 'Customers', points: 'Customer directory, customer profiles, tracking purchase history, customer groups', video: 'https://www.youtube.com/watch?v=mbDggr1tsSo', videoLabel: 'Getting Started with Square Customer Directory' },
+      { id: 'dash-6', title: 'Loyalty', points: 'Setting up loyalty program, reward tiers, enrollment methods, tracking loyalty visits', video: 'https://www.youtube.com/watch?v=GtTBZFnEXWU', videoLabel: 'Getting Started with Square Loyalty Promotions' },
+      { id: 'dash-7', title: 'Marketing', points: 'Email campaigns, automated campaigns, coupon creation, campaign analytics', video: 'https://www.youtube.com/watch?v=M8c5OkdSO3c', videoLabel: 'Create Marketing Campaigns with Square' },
+      { id: 'dash-8', title: 'Reports', points: 'Sales reports, labor reports, item reports, custom date ranges, exporting data', video: 'https://www.youtube.com/watch?v=Zm4BaItAPGM', videoLabel: 'How to Create and Run Advanced Reports' },
+      { id: 'dash-9', title: 'Inventory', points: 'Stock tracking, low stock alerts, inventory counts, purchase orders', video: 'https://www.youtube.com/watch?v=bD-6JfihCjQ', videoLabel: 'How to Use Square Inventory' }
+    ]
+  },
+  {
+    id: 'pos',
+    icon: '📱',
+    title: 'POS Training Topics — Practice on the device!',
+    sub: 'Topics vary by vertical mode. Know which applies to which!',
+    timeLabel: '20 min',
+    items: [
+      { id: 'pos-1', title: 'Checkout Flow', points: 'Adding items, applying discounts, split payments, tipping, completing sale', badge: 'ALL MODES', badgeClass: 'badge-all', video: 'https://www.youtube.com/watch?v=3st5x0S9HpA', videoLabel: 'Check Out with Square Point of Sale' },
+      { id: 'pos-2', title: 'Close of Day Procedures', points: 'Closing open checks, running end-of-day reports, cash drawer reconciliation, tip adjustments', badge: 'RESTAURANT', badgeClass: 'badge-restaurant', video: 'https://www.youtube.com/watch?v=fJ9OWcMrsMM', videoLabel: 'Starting and Ending Your Day with Square POS' },
+      { id: 'pos-3', title: 'Check Actions', points: 'Transferring checks, splitting checks, comping items, voiding items, reprinting checks, firing courses', badge: 'RESTAURANT', badgeClass: 'badge-restaurant', video: 'https://www.youtube.com/watch?v=ryTpsVlVeT0', videoLabel: 'Restaurant POS - Splitting a Check' },
+      { id: 'pos-4', title: 'Refunding', points: 'Full refunds, partial refunds, refund to original payment method, refund policies', badge: 'ALL MODES', badgeClass: 'badge-all', video: 'https://www.youtube.com/watch?v=SD492uia9Zs', videoLabel: 'How to Process a Refund with Square' },
+      { id: 'pos-5', title: 'Inventory', points: 'Stock counts, receiving inventory, adjustments, vendor management', badge: 'RETAIL', badgeClass: 'badge-retail', video: 'https://www.youtube.com/watch?v=bD-6JfihCjQ', videoLabel: 'How to Use Square Inventory' },
+      { id: 'pos-6', title: 'Grid Creation/Adjustment', points: 'Creating POS grid layouts, organizing items on grid, favorites, grid pages', badge: 'STANDARD & RETAIL', badgeClass: 'badge-std-retail', video: 'https://www.youtube.com/watch?v=_ReKais0bM8', videoLabel: 'How To Customize The Checkout Grid in Square POS' }
+    ]
+  },
+  {
+    id: 'admin',
+    icon: '📝',
+    title: 'Admin Work — Don\'t forget the follow-up!',
+    sub: 'After your mock, send formatted notes to the coordinator.',
+    items: [
+      { id: 'admin-1', title: 'Send post-call notes to coordinator', simple: true },
+      { id: 'admin-2', title: 'Format notes with: Completed items', simple: true },
+      { id: 'admin-3', title: 'Format notes with: IS Action Items', simple: true },
+      { id: 'admin-4', title: 'Format notes with: Seller Action Items', simple: true },
+      { id: 'admin-5', title: 'Format notes with: Misc. Notes', simple: true }
+    ],
+    template: true
+  },
+  {
+    id: 'eval',
+    icon: '⭐',
+    title: 'How You\'ll Be Graded',
+    sub: 'Keep these in mind during your mock!',
+    items: [
+      { id: 'eval-1', title: 'Completeness of Setup', desc: 'All required elements created and functional', eval: true },
+      { id: 'eval-2', title: 'Accuracy & Functionality', desc: 'Items, modifiers, discounts, service charges configured correctly', eval: true },
+      { id: 'eval-3', title: 'Operational Flow & Usability', desc: 'Menu layout intuitive, team roles logical, floor plan navigable', eval: true },
+      { id: 'eval-4', title: 'Verbal Assessment', desc: 'Clear, confident explanation of training topics', eval: true },
+      { id: 'eval-5', title: 'Problem-Solving & Troubleshooting', desc: 'Can identify/fix setup issues, adapt quickly', eval: true },
+      { id: 'eval-6', title: 'Professionalism & Communication', desc: 'Seller-friendly language, structured training style, confidence', eval: true },
+      { id: 'eval-7', title: 'Creativity & Realism', desc: 'Business concept and menu show creativity, training feels authentic', eval: true }
+    ]
+  }
+];
+
+const tips = [
+  { icon: '🗣️', text: 'Speak like you\'re training a real seller — no jargon!' },
+  { icon: '⏱️', text: 'Practice explaining each Dashboard topic in under 3 minutes' },
+  { icon: '🔀', text: 'Know the difference between Restaurant, Retail, and Standard modes' },
+  { icon: '📋', text: 'Have your post-call notes template ready BEFORE the mock' },
+  { icon: '🧘', text: 'Stay calm if something breaks — troubleshooting IS part of the test' }
+];
+
+// ─── STATE ───
+const STORAGE_KEY = 'sq-bootcamp-progress';
+let checked = {};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) checked = JSON.parse(saved);
+  } catch(e) { checked = {}; }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checked)); } catch(e) {}
+}
+
+function getAllIds() {
+  const ids = [];
+  sections.forEach(s => s.items.forEach(i => ids.push(i.id)));
+  return ids;
+}
+
+function getProgress() {
+  const all = getAllIds();
+  const done = all.filter(id => checked[id]);
+  return { total: all.length, done: done.length, pct: all.length ? Math.round((done.length / all.length) * 100) : 0 };
+}
+
+// ─── RENDER ───
+function checkboxSVG() {
+  return '<svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 7 5.5 10.5 11.5 3.5"/></svg>';
+}
+
+function renderCheckbox(id) {
+  return '<label class="checkbox-wrapper"><input type="checkbox" id="cb-' + id + '" data-id="' + id + '" ' + (checked[id] ? 'checked' : '') + '><span class="checkmark">' + checkboxSVG() + '</span></label>';
+}
+
+function renderCard(item, delay) {
+  var cls = checked[item.id] ? 'card checked' : 'card';
+  var evalCls = item.eval ? ' eval-card' : '';
+  var html = '<div class="' + cls + evalCls + ' animate-in" data-card="' + item.id + '" style="animation-delay:' + delay + 'ms">';
+  html += '<div class="card-top">';
+  html += renderCheckbox(item.id);
+  html += '<div class="card-content">';
+  if (item.badge) html += '<span class="badge ' + item.badgeClass + '">' + item.badge + '</span>';
+  html += '<div class="card-title">' + item.title + '</div>';
+  if (item.points) html += '<div class="card-points"><strong>Key points:</strong> ' + item.points + '</div>';
+  if (item.desc) html += '<div class="card-desc">' + item.desc + '</div>';
+  if (item.video) html += '<a class="card-video" href="' + item.video + '" target="_blank" rel="noopener noreferrer">🎬 ' + item.videoLabel + '</a>';
+  html += '</div></div></div>';
+  return html;
+}
+
+function renderSimpleItem(item, delay) {
+  var cls = checked[item.id] ? 'checklist-item checked' : 'checklist-item';
+  return '<div class="' + cls + ' animate-in" data-card="' + item.id + '" style="animation-delay:' + delay + 'ms">' + renderCheckbox(item.id) + '<span class="checklist-text">' + item.title + '</span></div>';
+}
+
+function renderTemplate() {
+  return '<div class="template-box animate-in" style="animation-delay:350ms">' +
+'<span class="highlight">Completed:</span> <span class="placeholder">[list what was covered]</span>\n' +
+'<span class="highlight">IS Action Items:</span> <span class="placeholder">[things YOU need to do]</span>\n' +
+'<span class="highlight">Seller Action Items:</span> <span class="placeholder">[things the SELLER needs to do]</span>\n' +
+'<span class="highlight">Misc. Notes:</span> <span class="placeholder">[anything else relevant]</span>' +
+'</div>';
+}
+
+function renderTips() {
+  var html = '<div class="section"><div class="section-header"><h2>💡 Pro Tips from Your Friend</h2></div>';
+  tips.forEach(function(t, i) {
+    html += '<div class="tip-card animate-in" style="animation-delay:' + (i * 60) + 'ms"><span class="tip-icon">' + t.icon + '</span><span class="tip-text">' + t.text + '</span></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function render() {
+  var main = document.getElementById('mainContent');
+  var html = '';
+
+  sections.forEach(function(section, si) {
+    html += '<div class="section">';
+    html += '<div class="section-header">';
+    html += '<h2>' + section.icon + ' ' + section.title + '</h2>';
+    html += '<p class="section-sub">' + section.sub + (section.timeLabel ? ' <strong>(' + section.timeLabel + ')</strong>' : '') + '</p>';
+    html += '</div>';
+
+    section.items.forEach(function(item, i) {
+      var delay = i * 50;
+      if (item.simple) {
+        html += renderSimpleItem(item, delay);
+      } else {
+        html += renderCard(item, delay);
+      }
+    });
+
+    if (section.template) html += renderTemplate();
+    html += '</div>';
+    if (si < sections.length - 1) html += '<div class="divider"></div>';
+  });
+
+  html += '<div class="divider"></div>';
+  html += renderTips();
+
+  main.innerHTML = html;
+  updateProgress();
+  bindCheckboxes();
+}
+
+function bindCheckboxes() {
+  document.querySelectorAll('input[type="checkbox"][data-id]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      var id = this.dataset.id;
+      checked[id] = this.checked;
+      saveState();
+
+      var card = document.querySelector('[data-card="' + id + '"]');
+      if (card) {
+        if (this.checked) {
+          card.classList.add('checked');
+          var mark = this.nextElementSibling;
+          mark.classList.add('check-pop');
+          setTimeout(function() { mark.classList.remove('check-pop'); }, 300);
+        } else {
+          card.classList.remove('checked');
+        }
+      }
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress() {
+  var prog = getProgress();
+  var pct = prog.pct;
+  var fill = document.getElementById('progressFill');
+  var pctEl = document.getElementById('progressPct');
+
+  fill.style.width = pct + '%';
+  pctEl.textContent = pct + '%';
+
+  if (pct === 100) {
+    fill.classList.add('complete');
+    pctEl.classList.add('complete');
+    pctEl.textContent = '🎉 100%';
+    triggerConfetti();
+  } else {
+    fill.classList.remove('complete');
+    pctEl.classList.remove('complete');
+  }
+}
+
+// ─── CONFETTI ───
+var confettiRunning = false;
+function triggerConfetti() {
+  if (confettiRunning) return;
+  confettiRunning = true;
+  var canvas = document.getElementById('confetti-canvas');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  var colors = ['#0070f3', '#00c853', '#7c3aed', '#f59e0b', '#e53935', '#38bdf8', '#ec4899'];
+  var particles = [];
+  for (var i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.random() * 3 + 2,
+      vx: (Math.random() - 0.5) * 2,
+      rot: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 10,
+      opacity: 1
+    });
+  }
+
+  var frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    particles.forEach(function(p) {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.rotSpeed;
+      if (frame > 60) p.opacity -= 0.008;
+      if (p.opacity > 0 && p.y < canvas.height + 20) {
+        alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+    });
+    frame++;
+    if (alive && frame < 300) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiRunning = false;
+    }
+  }
+  animate();
+  showToast('🎉 You\'re fully prepped! Go crush that mock!');
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
+}
+
+// ─── BUTTONS ───
+document.getElementById('resetBtn').addEventListener('click', function() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    checked = {};
+    saveState();
+    render();
+    showToast('🔄 Progress reset!');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('shareBtn').addEventListener('click', function() {
+  var url = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function() {
+      showToast('📋 Link copied to clipboard!');
+    }).catch(function() {
+      fallbackShare(url);
+    });
+  } else {
+    fallbackShare(url);
+  }
+});
+
+function fallbackShare(url) {
+  if (navigator.share) {
+    navigator.share({ title: 'Square Bootcamp Study Guide', url: url }).catch(function() {});
+  } else {
+    showToast('📋 Share this page URL with your friends!');
+  }
+}
+
+// ─── SCROLL TO TOP ───
+var scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 400) {
+    scrollBtn.classList.add('visible');
+  } else {
+    scrollBtn.classList.remove('visible');
+  }
+});
+scrollBtn.addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ─── INIT ───
+loadState();
+render();
+</script>
+</body>
+</html>
